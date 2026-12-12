@@ -1,8 +1,8 @@
-# STRAP source code
+#STRAP source code
 
 This folder has the code, input data and raw results for the paper "Stress-Dependent Failure and Repair Modeling for Composite Power System Adequacy Assessment".
 
-# Setup
+#Setup
 
 1- Use Python 3.11 or newer (we tested on 3.13), then run `pip install -r requirements.txt`.
 
@@ -10,7 +10,7 @@ This folder has the code, input data and raw results for the paper "Stress-Depen
 
 3- Run every script from this folder. Raw outputs go to `results/`, the extra checks added in the revision go to `results/revision/`, and tables and figures go to `results/tables/` and `results/figures/`.
 
-# Quick check without re-running anything
+#Quick check without re-running anything
 
 1- The `results/` folder already holds the raw outputs of the main runs and the storage planning runs, plus all the revision checks.
 
@@ -22,7 +22,7 @@ This folder has the code, input data and raw results for the paper "Stress-Depen
 
 5- Fig. 5, Table IX and Table X need the sensitivity and benchmark runs below, because their raw files are large and are not included.
 
-# Running the experiments
+#Running the experiments
 
 1- `python3 run_main.py 1000`: the four model variants (conventional, stress-dependent failure only, stress-dependent repair only, proposed) on the three systems, 1000 years each, at HL-I and HL-II. It takes several hours on two cores. You can pick systems with `python3 run_main.py 1000 IEEE39,IEEE57`.
 
@@ -32,7 +32,7 @@ This folder has the code, input data and raw results for the paper "Stress-Depen
 
 4- `python3 run_benchmark_hl1.py 20`, `python3 run_benchmark_hl2.py` and `python3 run_benchmark_extra.py`: the known-truth benchmark with synthetic outage histories (true processes T0 to T3) and the comparison methods (Weibull, hour-of-day, seasonal, weather, two-level and load-dependent). Together they take about 4 to 5 hours.
 
-# Checks added in the revision
+#Checks added in the revision
 
 1- `python3 check_mttf.py 1000`: simulates 1000 years of the conventional and proposed models with the same random numbers as Table IV, and records failures, in-service hours, repair times and stress at failure for every component. It writes `mttf_1000.csv` (about 10 s).
 
@@ -48,7 +48,7 @@ This folder has the code, input data and raw results for the paper "Stress-Depen
 
 7- `python3 rts_lole.py`: hourly LOLE (9.394 h/yr) and daily LOLE (1.369 days/yr) of RTS-79, used in Section IV-A and Table II.
 
-# Which script makes which figure and table
+#Which script makes which figure and table
 
 1- Fig. 1 (framework diagram) is drawn in LaTeX, so no code makes it.
 
@@ -80,7 +80,7 @@ This folder has the code, input data and raw results for the paper "Stress-Depen
 
 15- Table XII, storage plans: `compare_plans.py` (`plans.csv`).
 
-# Notes
+#Notes
 
 1- The shared modules are `config.py` (all parameters and seeds), `data_sources.py` (RTS-79 data and the PGLib reader), `model.py` (stress index, hazard, calibration, sequential simulation, DC load-shedding LP and indices), `methods.py` (the comparison methods and the maximum-likelihood estimation of kappa and gamma), `planning.py` (storage planning objective) and `optimizers.py` (jDE, DE, PSO and GA).
 
